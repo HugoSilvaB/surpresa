@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUGO & MAYARA! ❤️</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <audio id="musica-fundo" loop>
+    <source src="/static/musica_fundo.mp3" type="audio/mpeg">
+    Seu navegador não suporta o elemento de áudio.
+</audio>
+
+    <div class="container">
+        
+        <h1>Para você, <span class="nome-destaque">Mayara Luiza</span>!</h1>
+        <p class="data-text">Desde o dia em que te conheci...</p>
+
+        <div id="contador">
+            <p>Carregando nosso tempo...</p>
+        </div>
+        
+        <p class="mensagem">
+            Três meses de aprendizado, risadas e carinho. Mesmo sem um rótulo, 
+            cada momento ao seu lado é especial. Obrigado(a) por fazer parte da minha vida.
+        </p>
+
+        <h2>Nossas Primeiras Memórias</h2>
+        <div class="galeria-meses">
+            
+            <div class="foto-item">
+                <img src="/static/foto1.jpg" alt="Foto 1: Nosso início">
+                <p class="legenda">Onde tudo começou!</p>
+            </div>
+            
+            <div class="foto-item">
+                <img src="/static/foto3.webp" alt="Foto 2: Um momento especial">
+                <p class="legenda">O nosso lugar favorito</p>
+            </div>
+            
+            <div class="foto-item">
+                <img src="/static/foto2.webp" alt="Foto 3: Recentes">
+                <p class="legenda">Ansioso(a) pelo futuro...</p>
+            </div>
+            
+        </div>
+        <button onclick="document.getElementById('musica-fundo').play();">
+            Aperte para começar a surpresa!
+        </button>
+    </div>
+
+    <script>
+        // ⚠️ A data é injetada do Python através do Flask (Jinja2)
+        const dataInicio = new Date("Jul 26, 2025 00:00:00").getTime();
+        const contadorElement = document.getElementById('contador');
+
+        function atualizarContador() {
+            const agora = new Date().getTime();
+            const diferenca = agora - dataInicio;
+
+            // Calcula o tempo em dias, horas, minutos e segundos
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            contadorElement.innerHTML = `
+                <div class="timer-display">
+                    <span class="numero">${dias}</span> Dias
+                    <span class="numero">${horas.toString().padStart(2, '0')}</span> Horas
+                    <span class="numero">${minutos.toString().padStart(2, '0')}</span> Minutos
+                    <span class="numero">${segundos.toString().padStart(2, '0')}</span> Segundos
+                </div>
+            `;
+        }
+// ... (Seu código anterior) ...
+
+// --- CÓDIGO DO BOTÃO ---
+const botaoMusica = document.getElementById('botao-musica');
+const audioPlayer = document.getElementById('musica-fundo');
+
+// Adiciona a função de clique
+botaoMusica.addEventListener('click', function() {
+    // Tenta dar play no áudio
+    const playPromise = audioPlayer.play();
+
+    if (playPromise !== undefined) {
+        playPromise.then(_ => {
+            // O play funcionou, remove o botão para liberar espaço
+            botaoMusica.style.display = 'none';
+        })
+        .catch(error => {
+            // Captura o erro do navegador se ele bloquear
+            console.log("Música pode ter sido bloqueada, tente clicar de novo.");
+            botaoMusica.textContent = "Música não carregou, clique de novo.";
+        });
+    }
+});
+// --- FIM CÓDIGO DO BOTÃO ---
+        // Atualiza o contador a cada segundo (1000ms)
+        setInterval(atualizarContador, 1000);
+
+        // Roda a função uma vez ao carregar para não ter delay
+        atualizarContador();
+    </script>
+</body>
+</html>
